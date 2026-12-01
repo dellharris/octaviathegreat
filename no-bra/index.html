@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Octavia The Great — No Bra | DJ Pack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #05060d;
+      --surface:  #0b0d1c;
+      --surface-2:#111320;
+      --surface-3:#181b2e;
+      --gold:     #ffe27a;
+      --cyan:     #7fd8ff;
+      --pink:     #ff5d73;
+      --text:     #e8e6ff;
+      --muted:    #9aa0d0;
+      --dim:      #6a70a0;
+      --border:   rgba(127,216,255,0.15);
+      --border-g: rgba(255,226,122,0.2);
+    }
+
+    html, body { background: var(--bg); }
+
+    body {
+      font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HERO VIDEO ─── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 104vh;
+      min-height: 696px;
+      max-height: 1140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      opacity: 0.8;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(5,6,13,0.25) 0%,
+        rgba(5,6,13,0) 25%,
+        rgba(5,6,13,0.5) 60%,
+        #05060d 100%
+      );
+    }
+
+    .hero-bolt {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 32px 48px;
+      max-width: 900px;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-kana {
+      font-family: "Zen Kaku Gothic New", serif;
+      color: var(--pink);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 12px rgba(255,93,115,0.6);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(48px, 10vw, 88px);
+      line-height: 0.95;
+      color: #fff;
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 28px rgba(127,216,255,0.45), 0 2px 0 #05060d;
+    }
+
+    .hero-song {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(22px, 4vw, 36px);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 18px rgba(255,226,122,0.4);
+      margin-top: 10px;
+    }
+
+    .hero-tag {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .hero-slash {
+      width: 100px;
+      height: 2px;
+      background: var(--pink);
+      margin-top: 12px;
+    }
+
+    .hero-pack-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      z-index: 3;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(5,6,13,0.7);
+      border: 1px solid var(--border-g);
+      padding: 6px 14px;
+      border-radius: 4px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 64px;
+      height: 64px;
+      background: rgba(255,226,122,0.15);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-play.hidden { opacity: 0; pointer-events: none; }
+    .hero-play svg { margin-left: 4px; }
+
+    /* ─── MAIN CONTAINER ─── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ─── VITALS BAR ─── */
+    .vitals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .vital {
+      background: var(--surface);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .vital-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .vital-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .vital-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-head {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-g);
+    }
+
+    /* ─── ARTIST BIO ─── */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .bio-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #cfd2ff;
+    }
+
+    .bio-text + .bio-text { margin-top: 10px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    .facts dt { color: var(--cyan); font-weight: 700; }
+    .facts dd  { color: var(--text); }
+
+    /* ─── RADIO ─── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .station-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .station-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-name { font-size: 12px; color: var(--text); flex: 1; line-height: 1.3; }
+
+    .station-bar-wrap {
+      flex: 0 0 72px;
+      height: 3px;
+      background: var(--surface-3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .station-bar { height: 100%; background: var(--cyan); border-radius: 2px; }
+
+    .station-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 20px;
+      text-align: right;
+    }
+
+    .total-spins {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-g);
+    }
+
+    .total-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+
+    .total-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ─── CATALOG ─── */
+    .card-full {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .track-list {
+      list-style: none;
+      counter-reset: t;
+      columns: 2;
+      column-gap: 24px;
+    }
+
+    .track-list li {
+      counter-increment: t;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--text);
+      display: flex;
+      gap: 10px;
+      break-inside: avoid;
+    }
+
+    .track-list li::before {
+      content: counter(t, decimal-leading-zero);
+      color: var(--cyan);
+      font-weight: 700;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      min-width: 20px;
+      padding-top: 1px;
+    }
+
+    .track-list li.highlight { color: var(--gold); }
+
+    /* ─── AUDIO FILES ─── */
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 8px;
+    }
+
+    .file-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .file-tag {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      background: var(--surface-3);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* ─── PROMO COPY ─── */
+    .copy-block {
+      background: var(--surface-2);
+      border-left: 3px solid var(--cyan);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .copy-platform {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .copy-text { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+    /* ─── PITCH CARDS ─── */
+    .pitch-artist {
+      margin-bottom: 20px;
+      padding: 36px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .pitch-name {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 0.95;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .pitch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pitch-tag {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(13px, 2vw, 17px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pitch-tag.loc   { color: var(--cyan); }
+    .pitch-tag.genre { color: var(--muted); }
+    .pitch-tag.sep   { color: var(--dim); }
+
+    .pitch-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .tiktok-card {
+      background: var(--surface);
+      border: 1px solid var(--border-g);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tiktok-card::before {
+      content: "TikTok";
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .tiktok-handle {
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .tiktok-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tiktok-stat-num {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 0.9;
+      color: var(--gold);
+    }
+
+    .tiktok-stat-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 6px;
+    }
+
+    .single-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .single-card::before {
+      content: "Single";
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .single-title {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .single-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .single-stat-num {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(38px, 6vw, 56px);
+      line-height: 0.9;
+      color: var(--pink);
+    }
+
+    .single-stat-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 6px;
+    }
+
+    /* ─── STATIONS CARD ─── */
+    .stations-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+
+    .stations-label {
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 20px;
+    }
+
+    .station-items { display: flex; flex-direction: column; gap: 0; }
+
+    .station-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 16px;
+    }
+
+    .station-item:last-child { border-bottom: none; }
+
+    .station-item-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .s-badge {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .s-badge svg { width: 100%; height: 100%; display: block; }
+
+    .s-badge.gold  { background: rgba(255,226,122,0.10); border: 1px solid rgba(255,226,122,0.25); }
+    .s-badge.cyan  { background: rgba(127,216,255,0.10); border: 1px solid rgba(127,216,255,0.25); }
+    .s-badge.pink  { background: rgba(255,93,115,0.10);  border: 1px solid rgba(255,93,115,0.25);  }
+    .s-badge.muted { background: rgba(154,160,208,0.10); border: 1px solid rgba(154,160,208,0.25); }
+
+    .station-item-name {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(15px, 2.5vw, 20px);
+      color: #fff;
+      line-height: 1;
+    }
+
+    .station-item-sub {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .station-item-spins {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--cyan);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ─── SHAZAM MAP ─── */
+    .shazam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .shazam-city {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .shazam-city-name {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .shazam-city-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink);
+      line-height: 1;
+    }
+
+    .shazam-city-label {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+
+    /* ─── PLAY CITIES ─── */
+    .cities-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .city-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .city-name { font-size: 13px; color: var(--text); min-width: 120px; }
+
+    .city-bar-wrap {
+      flex: 1;
+      height: 4px;
+      background: var(--surface-3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .city-bar { height: 100%; background: var(--gold); border-radius: 2px; }
+
+    .city-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    /* ─── PLAYER ─── */
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--border-g);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .player-left { min-width: 0; }
+
+    .player-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+
+    .player-title {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .player-artist {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .play-btn:hover { background: #ffeea0; transform: scale(1.05); }
+    .play-btn:active { transform: scale(0.97); }
+    .play-btn svg { color: #05060d; }
+
+    .player-timeline { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+    .progress-wrap {
+      position: relative;
+      height: 4px;
+      background: var(--surface-3);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--cyan);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.1s linear;
+    }
+
+    .progress-wrap:hover .progress-fill { background: #b0ecff; }
+
+    .player-times {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+    }
+
+    /* ─── DOWNLOAD ─── */
+    .download-card {
+      background: linear-gradient(135deg, rgba(255,226,122,0.08) 0%, rgba(127,216,255,0.05) 100%);
+      border: 1px solid var(--border-g);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .download-title {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .download-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .download-meta span { color: var(--cyan); font-weight: 700; }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: #05060d;
+      text-decoration: none;
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 999px;
+      box-shadow: 0 0 20px rgba(255,226,122,0.25);
+      transition: background 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .download-btn:hover {
+      background: #ffeea0;
+      box-shadow: 0 0 28px rgba(255,226,122,0.4);
+    }
+
+    /* ─── SOCIAL ICONS ─── */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .social-icon:hover { background: var(--surface-3); transform: translateY(-2px); }
+    .social-icon svg { width: 22px; height: 22px; display: block; }
+
+    .social-icon.tiktok    svg { fill: var(--gold); }
+    .social-icon.tiktok:hover  { border-color: var(--gold); }
+    .social-icon.instagram svg { fill: var(--pink); }
+    .social-icon.instagram:hover { border-color: var(--pink); }
+    .social-icon.threads   svg { fill: var(--cyan); }
+    .social-icon.threads:hover   { border-color: var(--cyan); }
+    .social-icon.youtube   svg { fill: var(--pink); }
+    .social-icon.youtube:hover   { border-color: var(--pink); }
+    .social-icon.facebook  svg { fill: var(--muted); }
+    .social-icon.facebook:hover  { border-color: var(--muted); }
+    .social-icon.music     svg { fill: var(--gold); }
+    .social-icon.music:hover     { border-color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-g);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo { height: 36px; width: auto; opacity: 0.85; }
+
+    .footer-right { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); text-align: right; line-height: 1.6; }
+
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+
+    .footer-link {
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .footer-link:hover { color: var(--gold); }
+    .footer-link.primary { color: var(--cyan); }
+    .footer-link.primary:hover { color: #b0ecff; }
+
+    /* ─── SERATO DECK ─── */
+    .deck {
+      background: #09090f;
+      border: 1px solid rgba(127,216,255,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .deck-wave {
+      position: relative;
+      background: #000;
+      width: 100%;
+      height: 72px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .deck-wave canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .deck-wave-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg,
+        rgba(9,9,15,0.55) 0%,
+        transparent 8%,
+        transparent 92%,
+        rgba(9,9,15,0.55) 100%
+      );
+    }
+
+    .deck-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 6px rgba(255,255,255,0.6);
+      pointer-events: none;
+      left: 0%;
+      transition: left 0.1s linear;
+    }
+
+    .deck-info {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: #09090f;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .deck-meta { min-width: 0; }
+
+    .deck-title {
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: clamp(18px, 3vw, 26px);
+      color: #fff;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deck-artist {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .deck-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .deck-key {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 700;
+      color: #00e676;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 12px rgba(0,230,118,0.5);
+      line-height: 1;
+    }
+
+    .deck-bpm-wrap {
+      text-align: right;
+    }
+
+    .deck-bpm-num {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .deck-bpm-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 3px;
+      text-align: right;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px 14px;
+      background: #09090f;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .deck-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .deck-play-btn:hover { background: #ffeea0; transform: scale(1.05); }
+    .deck-play-btn:active { transform: scale(0.97); }
+    .deck-play-btn svg { color: #05060d; }
+
+    .deck-timeline { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+    .deck-progress-wrap {
+      position: relative;
+      height: 3px;
+      background: #1a1b2e;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      background: var(--cyan);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.1s linear;
+    }
+
+    .deck-times {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+    }
+
+    .deck-pack-list {
+      font-size: 10px;
+      color: var(--dim);
+      text-align: right;
+      line-height: 1.8;
+      flex-shrink: 0;
+    }
+
+    .deck-pack-list .label {
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 9px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .pitch-two, .bio-grid, .two-col { grid-template-columns: 1fr; }
+      .download-card { flex-direction: column; align-items: flex-start; }
+      .vitals { grid-template-columns: repeat(2, 1fr); }
+      .shazam-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-content { padding: 0 18px 40px; }
+      .deck-right { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO VIDEO ═══ -->
+  <section class="hero">
+    <video class="hero-bg" id="heroVideo"
+      src="../no-interference/assets/performance.mp4"
+      autoplay muted playsinline loop
+      poster="../no-interference/assets/octavia-hero.jpg">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <svg class="hero-bolt" viewBox="0 0 900 800" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#7fd8ff" stroke-linecap="round" stroke-linejoin="round">
+        <polyline stroke-width="2.2" points="750,0 728,80 750,105 710,195 736,225 690,320"/>
+        <polyline stroke-width="1.2" points="736,225 780,270 772,320"/>
+        <polyline stroke-width="1.6" points="130,0 152,60 128,87 158,156"/>
+        <polyline stroke-width="0.8" points="400,0 418,45 405,60 422,95"/>
+      </g>
+    </svg>
+
+    <div class="hero-pack-badge">DJ Pack · 2026</div>
+
+    <div class="hero-play hidden" id="heroPlay" role="button" aria-label="Unmute video">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffe27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-label">Artist One Sheet · DJ Pack</div>
+      <div class="hero-kana">オクタヴィア・ザ・グレート</div>
+      <div class="hero-title">OCTAVIA<br>THE GREAT</div>
+      <div class="hero-song">"No Bra"</div>
+      <div class="hero-tag">Authenticity is rare</div>
+      <div class="hero-slash"></div>
+    </div>
+  </section>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="container">
+
+    <!-- Vitals -->
+    <div class="vitals">
+      <div class="vital">
+        <div class="vital-label">BPM</div>
+        <div class="vital-value" id="vitalBpm">105.0</div>
+        <div class="vital-sub">Tempo</div>
+      </div>
+      <div class="vital">
+        <div class="vital-label">Camelot Key</div>
+        <div class="vital-value" style="color:#00e676">1A</div>
+        <div class="vital-sub">Ab Minor</div>
+      </div>
+      <div class="vital">
+        <div class="vital-label">Radio Spins</div>
+        <div class="vital-value">48</div>
+        <div class="vital-sub">Past 12 Weeks</div>
+      </div>
+      <div class="vital">
+        <div class="vital-label">Shazams</div>
+        <div class="vital-value">10</div>
+        <div class="vital-sub">5 Cities</div>
+      </div>
+    </div>
+
+    <!-- Serato Deck Player -->
+    <div class="deck">
+
+      <!-- Waveform strip -->
+      <div class="deck-wave" id="deckWave">
+        <canvas id="waveCanvas"></canvas>
+        <div class="deck-wave-overlay"></div>
+        <div class="deck-playhead" id="deckPlayhead"></div>
+      </div>
+
+      <!-- Track info row -->
+      <div class="deck-info">
+        <div class="deck-meta">
+          <div class="deck-title">No Bra</div>
+          <div class="deck-artist">Octavia The Great</div>
+        </div>
+        <div class="deck-right">
+          <div class="deck-key">1A</div>
+          <div class="deck-bpm-wrap">
+            <div class="deck-bpm-num">105.0</div>
+            <div class="deck-bpm-label">BPM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="deck-controls">
+        <button class="deck-play-btn" id="playBtn" aria-label="Play">
+          <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <div class="deck-timeline">
+          <div class="deck-progress-wrap" id="progressWrap">
+            <div class="deck-progress-fill" id="progressFill"></div>
+          </div>
+          <div class="deck-times">
+            <span id="timeCurrent">0:00</span>
+            <span id="timeDuration">—</span>
+          </div>
+        </div>
+        <div class="deck-pack-list">
+          <div class="label">Pack Includes</div>
+          <div>Clean</div>
+          <div>Intro Mix (Clean)</div>
+          <div>Quick Hitter (Clean)</div>
+        </div>
+      </div>
+
+      <audio id="audioPlayer" preload="metadata"
+        src="audio/Octavia the Great - No Bra (Clean).mp3">
+      </audio>
+    </div>
+
+    <!-- Download -->
+    <div class="download-card">
+      <div class="download-info">
+        <div class="download-title">No Bra — DJ Pack</div>
+        <div class="download-meta">
+          3 files · <span>15 MB ZIP</span> · Clean · Intro Mix (Clean) · Quick Hitter (Clean)<br>
+          105.0 BPM · 1A (Ab Minor) · Octavia The Great · K-100 Atlanta · Radio K Minneapolis
+        </div>
+      </div>
+      <a class="download-btn" href="assets/no-bra-dj-pack.zip" download="Octavia the Great - No Bra DJ Pack.zip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Pack
+      </a>
+    </div>
+
+    <!-- Pitch Facts -->
+    <div class="pitch-artist">
+      <div class="pitch-name">OCTAVIA<br>THE GREAT</div>
+      <div class="pitch-tags">
+        <span class="pitch-tag loc">Hampton Roads, VA</span>
+        <span class="pitch-tag sep">·</span>
+        <span class="pitch-tag genre">Healing Rap</span>
+        <span class="pitch-tag sep">·</span>
+        <span class="pitch-tag genre">Neo Soul</span>
+        <span class="pitch-tag sep">·</span>
+        <span class="pitch-tag genre">Spiritual Hip-Hop</span>
+        <span class="pitch-tag sep">·</span>
+        <span class="pitch-tag genre">12 Tracks</span>
+        <span class="pitch-tag sep">·</span>
+        <span class="pitch-tag genre">New EP in Progress</span>
+      </div>
+    </div>
+
+    <!-- TikTok + Single stats -->
+    <div class="pitch-two">
+      <div class="tiktok-card">
+        <div class="tiktok-handle">@octaviathegreat888</div>
+        <div class="tiktok-stats">
+          <div>
+            <div class="tiktok-stat-num">34.2K</div>
+            <div class="tiktok-stat-label">Followers</div>
+          </div>
+          <div>
+            <div class="tiktok-stat-num">569.8K</div>
+            <div class="tiktok-stat-label">Likes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="single-card">
+        <div class="single-title">No Bra</div>
+        <div class="single-stats">
+          <div>
+            <div class="single-stat-num">48</div>
+            <div class="single-stat-label">Radio Spins</div>
+          </div>
+          <div>
+            <div class="single-stat-num" style="color:#00e676">1A</div>
+            <div class="single-stat-label">Key · Ab Minor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stations -->
+    <div class="stations-card">
+      <div class="stations-label">Added By</div>
+      <div class="station-items">
+
+        <!-- K-100 Atlanta -->
+        <div class="station-item">
+          <div class="station-item-left">
+            <div class="s-badge gold">
+              <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="26" y="30" text-anchor="middle" font-family="'Dela Gothic One', sans-serif" font-size="16" fill="#ffe27a">K</text>
+                <text x="26" y="43" text-anchor="middle" font-family="'Dela Gothic One', sans-serif" font-size="13" fill="#ffe27a">100</text>
+              </svg>
+            </div>
+            <div>
+              <div class="station-item-name">K-100 Radio</div>
+              <div class="station-item-sub">Commercial Radio · Atlanta, GA</div>
+            </div>
+          </div>
+          <div class="station-item-spins">47</div>
+        </div>
+
+        <!-- Radio K / KUOM -->
+        <div class="station-item">
+          <div class="station-item-left">
+            <div class="s-badge cyan">
+              <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="26" y="36" text-anchor="middle" font-family="'Dela Gothic One', sans-serif" font-size="28" fill="#7fd8ff">K</text>
+                <text x="26" y="47" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="8" fill="#7fd8ff" letter-spacing="2" font-weight="700">RADIO</text>
+              </svg>
+            </div>
+            <div>
+              <div class="station-item-name">Radio K / KUOM 770 AM</div>
+              <div class="station-item-sub">Real College Radio · Minneapolis, MN</div>
+            </div>
+          </div>
+          <div class="station-item-spins">1</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Play Cities -->
+    <div class="card-full">
+      <div class="section-head">Top Play Cities</div>
+      <div class="cities-list">
+        <div class="city-row">
+          <div class="city-name">West Chester</div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:100%"></div></div>
+          <div class="city-count">28</div>
+        </div>
+        <div class="city-row">
+          <div class="city-name">New York City</div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:57%"></div></div>
+          <div class="city-count">16</div>
+        </div>
+        <div class="city-row">
+          <div class="city-name">Philadelphia</div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:54%"></div></div>
+          <div class="city-count">15</div>
+        </div>
+        <div class="city-row">
+          <div class="city-name">Charlotte</div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:43%"></div></div>
+          <div class="city-count">12</div>
+        </div>
+        <div class="city-row">
+          <div class="city-name">Atlanta</div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:39%"></div></div>
+          <div class="city-count">11</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shazam -->
+    <div class="card-full">
+      <div class="section-head">Shazam Activity · 10 Total</div>
+      <div class="shazam-grid">
+        <div class="shazam-city">
+          <div class="shazam-city-name">Melbourne</div>
+          <div class="shazam-city-count">2</div>
+          <div class="shazam-city-label">Australia</div>
+        </div>
+        <div class="shazam-city">
+          <div class="shazam-city-name">Nashville</div>
+          <div class="shazam-city-count">2</div>
+          <div class="shazam-city-label">United States</div>
+        </div>
+        <div class="shazam-city">
+          <div class="shazam-city-name">Atlanta</div>
+          <div class="shazam-city-count">1</div>
+          <div class="shazam-city-label">United States</div>
+        </div>
+        <div class="shazam-city">
+          <div class="shazam-city-name">Charlotte</div>
+          <div class="shazam-city-count">1</div>
+          <div class="shazam-city-label">United States</div>
+        </div>
+        <div class="shazam-city">
+          <div class="shazam-city-name">Des Moines</div>
+          <div class="shazam-city-count">1</div>
+          <div class="shazam-city-label">United States</div>
+        </div>
+        <div class="shazam-city" style="background:transparent;border-color:transparent">
+          <div class="shazam-city-name" style="color:var(--dim)">+3 more</div>
+          <div class="shazam-city-count" style="color:var(--dim)">3</div>
+          <div class="shazam-city-label">United States</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artist Bio -->
+    <div class="bio-grid">
+      <div class="card">
+        <div class="section-head">About</div>
+        <p class="bio-text">Octavia The Great is an independent artist from Hampton Roads, Virginia making healing rap, neo soul, and spiritual hip-hop. She sells music direct to fans — free downloads for an email, an optional number for new drops — and is currently crowdfunding her next EP.</p>
+        <p class="bio-text">Her tagline says it all: "Authenticity is rare." Twelve tracks deep and building a world of her own.</p>
+      </div>
+      <div class="card">
+        <div class="section-head">Track Specs</div>
+        <dl class="facts">
+          <dt>BPM</dt>        <dd>105.0</dd>
+          <dt>Key</dt>        <dd>1A · Ab Minor</dd>
+          <dt>Song</dt>       <dd>No Bra</dd>
+          <dt>Artist</dt>     <dd>Octavia The Great</dd>
+          <dt>Radio Spins</dt><dd>48 (past 12 weeks)</dd>
+          <dt>Shazams</dt>    <dd>10 · US + Australia</dd>
+          <dt>Pack</dt>       <dd>Clean · Intro Mix (Clean) · Quick Hitter (Clean)</dd>
+          <dt>Label</dt>      <dd>Independent</dd>
+          <dt>Year</dt>       <dd>2026</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Catalog -->
+    <div class="card-full">
+      <div class="section-head">Catalog</div>
+      <ul class="track-list">
+        <li class="highlight">No Bra</li>
+        <li>No Interference</li>
+        <li>Bad</li>
+        <li>Vision in the Night</li>
+        <li>Cain and Abel</li>
+        <li>The Confidence Chant</li>
+        <li>Shook Ones Freestyle</li>
+        <li>One in a Million</li>
+        <li>The Spell of the East</li>
+        <li>Erbody Mad</li>
+        <li>Bow Bow Bow</li>
+        <li>Everything Is Possible for Me</li>
+      </ul>
+    </div>
+
+    <!-- Promo Copy -->
+    <div class="card-full">
+      <div class="section-head">Promo Copy</div>
+      <div class="copy-block">
+        <div class="copy-platform">DJ Drop / Station ID</div>
+        <div class="copy-text">"You're listening to 'No Bra' by Octavia The Great — spinning on commercial and college radio. No filter. Just frequency."</div>
+      </div>
+      <div class="copy-block">
+        <div class="copy-platform">Social / IG Caption</div>
+        <div class="copy-text">No Bra is in rotation on K-100 Atlanta and Radio K Minneapolis. 48 spins and counting. Shazams coming in from Nashville, Melbourne, Charlotte. If you know, you know.<br>
+        <span style="color:var(--gold)">#OctaviaTheGreat #NoBra #K100 #NewMusic</span></div>
+      </div>
+      <div class="copy-block">
+        <div class="copy-platform">DJ / Programmer Pitch</div>
+        <div class="copy-text">K-100 Radio Atlanta has been running "No Bra" by Octavia The Great — 47 spins in the last 12 weeks. Radio K Minneapolis is also in rotation. Shazams coming in from Nashville, Melbourne, Atlanta, Charlotte, and Des Moines. 105.0 BPM, key 1A (Ab Minor). Full DJ pack: clean, intro mix, quick hitter. Ready to rotate.</div>
+      </div>
+    </div>
+
+    <!-- Follow -->
+    <div class="card-full">
+      <div class="section-head">Follow</div>
+      <div class="social-row">
+
+        <a class="social-icon tiktok" href="https://www.tiktok.com/@octaviathegreat888" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.71a4.85 4.85 0 0 1-1.01-.02z"/></svg>
+        </a>
+
+        <a class="social-icon instagram" href="https://www.instagram.com/octaviathegreat888/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+
+        <a class="social-icon threads" href="https://www.threads.com/@octaviathegreat888" target="_blank" rel="noopener" aria-label="Threads">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 1.945.048v-.791c0-1.048-.37-1.887-1.1-2.496-.77-.645-1.878-.974-3.29-.978-1.893 0-3.407.603-4.504 1.793l-1.57-1.37C7.04 3.963 9.015 3.128 11.72 3.128h.07c1.917.007 3.491.51 4.678 1.496 1.23 1.02 1.854 2.44 1.854 4.22v.62a8.73 8.73 0 0 1 1.218.602c1.227.744 2.102 1.762 2.533 2.946.766 2.097.282 4.712-1.945 6.886C18.445 21.25 16.1 24 12.187 24zm-.025-8.549c.96-.052 1.69-.383 2.172-.984.417-.524.664-1.274.737-2.234a11.617 11.617 0 0 0-1.898-.088c-.907.052-1.636.27-2.167.648-.477.344-.712.8-.679 1.317.039.704.484 1.197 1.047 1.296.254.045.512.055.788.045z"/></svg>
+        </a>
+
+        <a class="social-icon youtube" href="https://www.youtube.com/@octaviathegreat888" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+
+        <a class="social-icon facebook" href="https://www.facebook.com/onlythegreats1" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+
+        <a class="social-icon music" href="https://www.airwavesent.com/octaviathegreat" target="_blank" rel="noopener" aria-label="Music & Free Downloads">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="https://iduhouse.com" target="_blank" rel="noopener">
+        <img class="footer-logo" src="../no-interference/assets/idu-house-logo.png" alt="IDU House">
+      </a>
+      <div class="footer-links">
+        <a class="footer-link primary" href="https://octavia.iduhouse.com/no-interference/" target="_blank" rel="noopener">No Interference Pack</a>
+        <a class="footer-link primary" href="https://octavia.iduhouse.com/one-sheet.html" target="_blank" rel="noopener">Artist One Sheet</a>
+        <a class="footer-link" href="https://iduhouse.com" target="_blank" rel="noopener">IDU House</a>
+        <span style="font-size:9px;color:var(--dim);letter-spacing:0.1em;text-transform:uppercase">For DJ &amp; Radio Use Only</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Hero video ──
+    (function () {
+      const v   = document.getElementById('heroVideo');
+      const btn = document.getElementById('heroPlay');
+      v.addEventListener('play',  () => btn.classList.add('hidden'));
+      v.addEventListener('pause', () => btn.classList.remove('hidden'));
+      btn.addEventListener('click', () => { v.muted = false; v.play(); btn.classList.add('hidden'); });
+      const p = v.play();
+      if (p !== undefined) p.catch(() => btn.classList.remove('hidden'));
+    })();
+
+    // ── Serato waveform + audio player ──
+    (function () {
+      const canvas   = document.getElementById('waveCanvas');
+      const waveWrap = document.getElementById('deckWave');
+      const playhead = document.getElementById('deckPlayhead');
+
+      function seededRand(seed) {
+        let s = seed;
+        return function () {
+          s = (s * 1664525 + 1013904223) & 0xffffffff;
+          return (s >>> 0) / 4294967296;
+        };
+      }
+
+      function drawWave() {
+        const dpr = window.devicePixelRatio || 1;
+        const W   = waveWrap.clientWidth;
+        const H   = waveWrap.clientHeight;
+        canvas.width  = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width  = W + 'px';
+        canvas.style.height = H + 'px';
+
+        const ctx  = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        const rand  = seededRand(0xdeadbeef);
+        const barW  = 2;
+        const gap   = 1;
+        const step  = barW + gap;
+        const nBars = Math.ceil(W / step);
+        const midY  = H / 2;
+
+        // shape envelope: quiet intro → loud verse/chorus → quiet outro
+        function envelope(i) {
+          const t = i / nBars;
+          if (t < 0.06) return 0.15 + t * 5;
+          if (t < 0.18) return 0.6  + rand() * 0.1;
+          if (t < 0.22) return 0.5  + rand() * 0.08;
+          if (t < 0.48) return 0.75 + rand() * 0.15;
+          if (t < 0.52) return 0.45 + rand() * 0.08;
+          if (t < 0.78) return 0.78 + rand() * 0.15;
+          if (t < 0.82) return 0.4  + rand() * 0.08;
+          if (t < 0.95) return 0.6  + rand() * 0.15;
+          return 0.6 - (t - 0.95) * 6;
+        }
+
+        for (let i = 0; i < nBars; i++) {
+          const x   = i * step;
+          const env = envelope(i);
+          const r   = rand();
+          const ht  = Math.max(2, (env + (r - 0.5) * 0.25) * midY);
+          const pct = ht / midY;
+
+          // Serato color palette mapped to site palette
+          let color;
+          if (pct < 0.35)      color = '#00e676';
+          else if (pct < 0.60) color = '#7be88a';
+          else if (pct < 0.75) color = '#ffe27a';
+          else if (pct < 0.88) color = '#ff9800';
+          else                 color = '#ff5d73';
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x, midY - ht, barW, ht);
+          ctx.globalAlpha = 0.4;
+          ctx.fillRect(x, midY, barW, ht * 0.55);
+          ctx.globalAlpha = 1;
+        }
+
+        // center line
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fillRect(0, midY - 0.5, W, 1);
+      }
+
+      drawWave();
+      window.addEventListener('resize', drawWave);
+
+      // ── Audio controls ──
+      const audio   = document.getElementById('audioPlayer');
+      const playBtn = document.getElementById('playBtn');
+      const playIco = document.getElementById('playIcon');
+      const fill    = document.getElementById('progressFill');
+      const wrap    = document.getElementById('progressWrap');
+      const cur     = document.getElementById('timeCurrent');
+      const dur     = document.getElementById('timeDuration');
+
+      const fmt = s => {
+        const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+        return m + ':' + String(sec).padStart(2, '0');
+      };
+
+      const PLAY_SVG  = '<polygon points="5 3 19 12 5 21 5 3"/>';
+      const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+
+      audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const pct = audio.currentTime / audio.duration;
+        fill.style.width    = (pct * 100) + '%';
+        playhead.style.left = (pct * 100) + '%';
+        cur.textContent     = fmt(audio.currentTime);
+      });
+
+      audio.addEventListener('ended', () => {
+        playIco.innerHTML   = PLAY_SVG;
+        fill.style.width    = '0%';
+        playhead.style.left = '0%';
+        cur.textContent     = '0:00';
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) { audio.play(); playIco.innerHTML = PAUSE_SVG; }
+        else              { audio.pause(); playIco.innerHTML = PLAY_SVG; }
+      });
+
+      // scrub on waveform
+      waveWrap.addEventListener('click', e => {
+        if (!audio.duration) return;
+        const rect = waveWrap.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+      });
+
+      // scrub on progress bar
+      wrap.addEventListener('click', e => {
+        if (!audio.duration) return;
+        const rect = wrap.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+      });
+    })();
+  </script>
+
+</body>
+</html>
